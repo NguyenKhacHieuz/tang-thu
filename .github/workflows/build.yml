@@ -1,0 +1,33 @@
+name: Build iOS
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Tao project Capacitor
+        run: |
+          mkdir www && cp index.html www/index.html
+          npm init -y
+          npm i @capacitor/core@7 @capacitor/ios@7 @capacitor/cli@7
+          echo '{"appId":"com.tangthu.app","appName":"Tàng Thư","webDir":"www"}' > capacitor.config.json
+          npx cap add ios
+          npx cap sync ios
+      - name: Build
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
+            -configuration Release -sdk iphoneos -derivedDataPath build \
+            MARKETING_VERSION=1.0.0 CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Dong goi IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qr TangThu-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TangThu-unsigned-ipa
+          path: TangThu-unsigned.ipa
