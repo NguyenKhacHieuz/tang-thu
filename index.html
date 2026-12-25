@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tàng Thư</title>
+<meta name="claude:search" content="Tàng Thư là ứng dụng đọc truyện tiếng Việt có giao diện sáng tối kiểu giấy với thanh điều hướng kính lỏng (liquid glass). Có trang chủ, tìm kiếm, tin nhắn, hồ sơ, trình đọc chương với mục lục, bình luận, đánh dấu, tải ngoại tuyến và bot giọng đọc có hẹn giờ, đổi tốc độ, nhạc nền.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4efe8;--fg:#1d1b22;--mu:#7a7580;--cd:#fff;--ac:#7c5cff;--gl:rgba(255,255,255,.45);--ed:rgba(255,255,255,.7);--sh:0 8px 24px rgba(60,40,90,.12);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-t=dark]{--bg:#0e1016;--fg:#f2f1f6;--mu:#9a98a6;--cd:#191b24;--gl:rgba(255,255,255,.08);--ed:rgba(255,255,255,.18);--sh:0 8px 24px rgba(0,0,0,.45);color-scheme:dark}
+body[data-r=sepia]{--bg:#f0e2c4;--fg:#3a2e1c;--mu:#8a7656;--cd:#f8edd6;--gl:rgba(255,246,222,.5)}
+body[data-r=night]{--bg:#000;--fg:#d6d4da;--mu:#8c8a94;--cd:#111;--gl:rgba(255,255,255,.08);--ed:rgba(255,255,255,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"SF Pro Text",system-ui,sans-serif;transition:background .4s,color .4s;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 35% at 5% 0%,rgba(124,92,255,.28),transparent),radial-gradient(50% 35% at 100% 28%,rgba(255,138,92,.24),transparent),radial-gradient(60% 35% at 0% 100%,rgba(15,181,166,.22),transparent)}
+body[data-r=night]::before{opacity:.25}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input,select{font:inherit;color:var(--fg)}
+#app{max-width:520px;margin:0 auto;padding:14px 18px 200px}
+h1{font-size:32px;margin:4px 0 14px;letter-spacing:-.02em}h2{margin:0}h3{margin:0 0 2px;font-size:17px;line-height:1.25}
+.mu{color:var(--mu)}.f1{flex:1;min-width:0}.row{display:flex;gap:14px;align-items:center}.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl{background:var(--gl);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--ed);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),var(--sh)}
+.card{background:var(--cd);border-radius:22px;box-shadow:var(--sh)}
+.cv{flex:none;aspect-ratio:2/3;border-radius:12px;display:flex;align-items:flex-end;padding:7px;font-weight:700;line-height:1.15;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5);box-shadow:0 6px 16px rgba(0,0,0,.25);overflow:hidden}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--ac),#ff8a5c);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.hero{display:flex;gap:16px;padding:18px;border-radius:30px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:var(--sh)}
+.bar{height:6px;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:#fff;border-radius:4px}
+.btn{background:var(--ac);color:#fff;border-radius:16px;padding:11px 18px;font-weight:600}.btn.w{background:#fff;color:#222}.ic{width:46px;height:42px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center;color:#fff}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px;font-size:19px;font-weight:700}
+.shelf{display:flex;gap:14px;overflow-x:auto;margin:0 -18px;padding:4px 18px 14px;scrollbar-width:none}.shelf>div{flex:none;width:112px;cursor:pointer}.shelf small{display:block;margin-top:6px;font-size:13px}
+.it{display:flex;gap:14px;align-items:center;padding:12px;margin-bottom:12px;cursor:pointer}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:10px;background:rgba(124,92,255,.14);color:var(--ac)}
+.sb{display:flex;gap:10px;align-items:center;padding:12px 16px;margin-bottom:12px}.sb input{flex:1;border:0;background:none;outline:0;font-size:17px;min-width:0}
+.chips{display:flex;gap:8px;margin-bottom:16px}.chips button,.seg button{padding:7px 15px;border-radius:16px;background:var(--cd);box-shadow:var(--sh);font-size:14px}.chips .on,.seg .on{background:var(--ac);color:#fff}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.set{padding:16px;margin-bottom:14px}.set label{display:block;font-weight:600;margin-bottom:10px}.set select{width:100%;padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--ed)}
+.st{display:flex;gap:10px;margin-bottom:14px}.st div{flex:1;text-align:center;padding:14px 6px}.st b{display:block;font-size:24px}
+.bd{display:none;position:absolute;top:2px;right:14%;background:#ff4d4f;color:#fff;border-radius:10px;font-size:11px;min-width:18px;line-height:18px;text-align:center;font-weight:700}.bd.on{display:block}.it .bd{position:static}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;z-index:20;display:flex;justify-content:center}
+#tb{position:relative;width:100%;border-radius:30px;display:flex;padding:4px;touch-action:none;user-select:none;-webkit-user-select:none;transition:width .6s cubic-bezier(.3,1.35,.5,1)}.c #tb{width:56px}
+#ln{position:absolute;top:4px;bottom:4px;left:4px;width:60px;border-radius:26px;pointer-events:none;background:rgba(255,255,255,.35);border:1px solid var(--ed);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 14px rgba(0,0,0,.18);transition:left .5s cubic-bezier(.3,1.35,.5,1),width .5s cubic-bezier(.3,1.35,.5,1),transform .35s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+#ln.hold{transform:scale(1.14,1.22);transition:left .05s linear,width .3s,transform .35s cubic-bezier(.3,1.5,.5,1)}.c #ln{opacity:0}
+.tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;padding:6px 0 4px;border-radius:26px;font-size:10px;position:relative;z-index:1;overflow:hidden;white-space:nowrap;color:var(--mu);transition:flex-grow .6s cubic-bezier(.3,1.35,.5,1),opacity .3s,transform .6s cubic-bezier(.3,1.35,.5,1),color .25s}
+.tab em{font-style:normal;max-height:16px;transition:opacity .25s,max-height .5s}.tab.on,.tab.hv{color:var(--ac)}.dr .tab.on:not(.hv){color:var(--mu)}
+.c .tab:not(.on){flex-grow:0;opacity:0;transform:scale(.3);padding-left:0;padding-right:0}.c .tab em{max-height:0;opacity:0}.c .tab.on{background:rgba(255,255,255,.3)}
+.inr .dock,.inr #mini{display:none}.rv #rbar{display:flex}.rt{position:sticky;top:8px;z-index:15;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:26px;margin-bottom:8px}.rt button{padding:6px;line-height:0}.rt b{display:block}.rt small{display:block;font-size:13px}
+.ch{text-align:center;font-size:13px;letter-spacing:.1em;font-weight:600;margin-top:18px}.rd h2{text-align:center;font-size:24px;margin:8px 0 14px}.orn{display:flex;align-items:center;gap:12px;color:var(--mu);margin-bottom:22px}.orn i{flex:1;height:1px;background:var(--ed)}
+.tx{text-align:justify;line-height:1.75}.tx p{margin:0 0 14px}.tx s{text-decoration:none;border-radius:6px;transition:.2s}.tx s.cur{background:rgba(124,92,255,.28);box-shadow:0 0 0 3px rgba(124,92,255,.28)}
+.nv{display:flex;gap:10px;margin-top:24px}.nv button{flex:1;padding:12px;border-radius:16px;background:var(--cd);box-shadow:var(--sh)}.off{opacity:.35;pointer-events:none}
+#rbar{position:fixed;left:14px;right:14px;max-width:420px;margin:0 auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;height:58px;border-radius:32px;display:none;align-items:center;justify-content:space-between;padding:8px 22px}
+#rbar button{position:relative;padding:6px;line-height:0}#rbar small{position:absolute;left:50%;transform:translateX(-50%);bottom:-13px;font-size:11px;color:var(--mu);line-height:1}
+#rh{width:68px;height:68px;margin-top:-24px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;padding:0!important;box-shadow:0 0 0 5px var(--gl),0 8px 26px rgba(124,92,255,.5)}
+#mini{position:fixed;left:16px;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;z-index:19;border-radius:26px;padding:10px 14px;display:none;align-items:center;gap:12px}#mini.s{display:flex}
+#mini button{width:40px;height:40px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center}
+#scr{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s;z-index:39}#scr.o{opacity:1;pointer-events:auto}
+#sh{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;z-index:40;border-radius:34px 34px 0 0;padding:0 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:82vh;overflow:auto;background:var(--gl);transform:translateY(105%);transition:transform .55s cubic-bezier(.3,1.15,.5,1)}#sh.o{transform:none}
+#gr{padding:10px 0 14px;touch-action:none;position:sticky;top:0}#gr i{display:block;width:56px;height:5px;border-radius:3px;background:rgba(127,127,127,.5);margin:0 auto}
+.pb{height:10px;border-radius:6px;background:rgba(127,127,127,.25);margin:18px 0 8px;overflow:hidden;cursor:pointer}.pb i{display:block;height:100%;background:var(--ac);border-radius:6px;transition:width .4s}.tm{display:flex;justify-content:space-between;font-size:14px;color:var(--mu)}
+.ct{display:flex;justify-content:center;align-items:center;gap:32px;margin:16px 0 18px}.big{width:74px;height:74px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center}
+.g6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g6 button{height:70px;border-radius:20px;background:var(--cd);box-shadow:var(--sh);font-size:12px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}
+.li{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid var(--ed);cursor:pointer}.li.on{color:var(--ac);font-weight:700}
+.cm{padding:10px 0;border-bottom:1px solid var(--ed)}.cm small{color:var(--mu)}
+.in{display:flex;gap:8px;margin-top:12px}.in input{flex:1;min-width:0;padding:11px 14px;border-radius:16px;border:1px solid var(--ed);background:var(--cd);outline:0}.in button{width:46px;border-radius:16px;background:var(--ac);color:#fff;display:grid;place-items:center}
+.mb{max-width:78%;padding:10px 14px;border-radius:20px;margin-bottom:8px;background:var(--cd);box-shadow:var(--sh)}.mb.m{margin-left:auto;background:var(--ac);color:#fff}
+.ib{position:fixed;left:14px;right:14px;max-width:492px;margin:0 auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;border-radius:30px;padding:8px}.ib.in{margin-top:0}
+.fi{width:100%;padding:13px 14px;border-radius:16px;border:1px solid var(--ed);background:var(--cd);outline:0;margin-bottom:10px;font-size:16px}
+.gbtn{width:100%;padding:12px;border-radius:16px;background:#fff;color:#222;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:center;box-shadow:var(--sh)}
+.or{display:flex;gap:10px;align-items:center;color:var(--mu);font-size:13px;margin:6px 0 12px}.or i{flex:1;height:1px;background:var(--ed)}a{color:var(--ac);font-weight:600;cursor:pointer}
+.lab{font-size:13px;font-weight:700;letter-spacing:.1em;margin:24px 4px 10px;color:var(--mu)}
+.rows{padding:0;overflow:hidden}.rw{display:flex;align-items:center;gap:14px;padding:13px 16px;position:relative;cursor:pointer}.rw+.rw::before{content:"";position:absolute;top:0;left:74px;right:0;height:1px;background:var(--ed)}
+.ri{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}.rw .v{color:var(--mu);max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dg{color:#d0553a}
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:10px 16px;border-radius:20px;z-index:60;font-size:14px;background:var(--cd);box-shadow:var(--sh);opacity:0;transition:opacity .3s;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="rbar" class="gl"><button id="rc"></button><button id="rp"></button><button id="rh"></button><button id="rx"><span id="rxi"></span><small id="rnum"></small></button><button id="rm"></button></div>
+<div id="mini" class="gl"><div class="cv" id="mc" style="width:38px"></div><div class="f1"><b class="ell" id="mt" style="display:block"></b><small class="mu" id="mn"></small></div><button id="mp"></button></div>
+<div class="dock" id="dock"><nav id="tb" class="gl"><i id="ln"></i></nav></div>
+<div id="scr"></div><div id="sh" class="gl"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$("#app");
+let S={ch:{},bm:{},dl:{},cm:{},th:"auto",fs:19,rt:"paper",rate:1,vc:"",last:0,msgs:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem("lt")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("lt",JSON.stringify(S))}catch(e){}};
+S.msgs=S.msgs||[{n:"Ban biên tập",u:1,m:[["t","Chào mừng bạn đến với Tàng Thư! Chúc bạn đọc truyện vui vẻ."]]},{n:"Lạc Phong",u:1,m:[["t","Tối nay có chương mới, bạn đọc chưa?"]]}];
+const P={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',chat:'<path d="M4 5h16v11H10l-4 4v-4H4z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',back:'<path d="M15 5l-7 7 7 7"/>',fwd:'<path d="M9 5l7 7-7 7"/>',toc:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',aa:'<path d="M3 19l5-13 5 13M5 14h6M15 19l3-8 3 8M16 16.5h4"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',cm:'<path d="M4 5h16v11H11l-4 4v-4H4z"/>',bm:'<path d="M7 4h10v16l-5-4-5 4z"/>',hp:'<path d="M4 16v-4a8 8 0 0 1 16 0v4"/><rect x="3" y="14" width="4.5" height="7" rx="2"/><rect x="16.5" y="14" width="4.5" height="7" rx="2"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',pause:'<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',moon:'<path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/>',gauge:'<circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-3.5"/>',voice:'<path d="M5 10v4M9 7v10M13 4v16M17 8v8M21 11v2"/>',note:'<path d="M9 18V5l10-2v13"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/>',send:'<path d="M4 12l16-8-6 16-3-7z"/>'};
+const I=(n,z=24,f)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const B=[["Đấu La Đại Lục II (Tuyệt Thế Đường Môn)","Huyền huyễn",1381,1345,"#6f86ff","#1d2a6b"],["Trạch Thiên Ký","Tiên hiệp",758,2,"#e0a24a","#2a2f4a"],["Vũ Động Càn Khôn","Huyền huyễn",1308,1,"#e0704a","#2c3a5c"],["Đại Chúa Tể","Huyền huyễn",1563,7,"#b79bff","#1a2a5a"],["Phàm Nhân Tu Tiên","Tiên hiệp",2446,30,"#4aa58f","#16352f"],["Già Thiên","Tiên hiệp",1820,112,"#e0668a","#3a1f4d"],["Tiên Nghịch","Tiên hiệp",2088,5,"#8fb0d8","#20304a"],["Thế Giới Hoàn Mỹ","Huyền huyễn",2014,48,"#d8a24a","#4a3a1a"]].map((a,i)=>({id:i,t:a[0],g:a[1],n:a[2],s:a[3],a:a[4],b:a[5]}));
+const cv=(b,w)=>`<div class="cv" style="width:${w}px;font-size:${w/8}px;background:linear-gradient(160deg,${b.a},${b.b})">${b.t.split(" (")[0]}</div>`;
+const chN=b=>S.ch[b.id]||b.s,nz=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase();
+const TX=["Trăng treo trên đỉnh núi, sương mỏng phủ kín những mái ngói cổ.","Thiếu niên đứng lặng trước cổng đá, tay siết chặt thanh kiếm cũ.","Gió thổi qua, mang theo mùi hoa lan và tiếng chuông từ xa vọng lại.","Cậu hít một hơi thật sâu rồi bước vào, bóng lưng hòa vào màn đêm.","Con đường phía trước còn dài, nhưng cậu biết mình không thể quay đầu.","Sương dày dần tan, để lộ một con đường đá dẫn lên bậc thềm cao.","Ở cuối bậc thềm, một ngọn đèn lồng đỏ đung đưa trong gió.","Dưới ánh đèn, có người đang ngồi, dáng vẻ ung dung như đã chờ từ rất lâu.","Người ấy khẽ ngẩng đầu, ánh mắt sâu như mặt hồ không đáy.","Ngươi đến muộn rồi, giọng nói vang lên nhẹ tênh nhưng khiến cả sân đá chấn động.","Thiếu niên khựng lại, bàn tay đặt trên chuôi kiếm bất giác run lên.","Cậu hiểu rằng từ giờ phút này, cuộc đời mình sẽ không còn như trước nữa."];
+const paras=[TX.slice(0,3),TX.slice(3,6),TX.slice(6,9),TX.slice(9)];
+let tab=0,view="t",q="",gf="Tất cả",th_=0,bk=B[0],pl=false,ci=-1,sl=0,slT,ac,bgT,bgOn=false,shm="",col=false,drag=false,hv=0;
+const key=()=>bk.id+"-"+chN(bk);
+function toast(t){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";e.className="toast";document.body.appendChild(e)}e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1700)}
+function voices(){const a=speechSynthesis.getVoices(),v=a.filter(x=>/^vi/i.test(x.lang));return v.length?v:a}
+function speak(i){if(!("speechSynthesis" in window)){toast("Trình duyệt không hỗ trợ đọc");return}speechSynthesis.cancel();ci=i;pl=true;const u=new SpeechSynthesisUtterance(TX[i]);u.lang="vi-VN";u.rate=S.rate;const v=voices().find(x=>x.name==S.vc);if(v)u.voice=v;u.onend=()=>{if(pl&&ci==i){if(i<TX.length-1)speak(i+1);else{pl=false;ci=-1;upd()}}};speechSynthesis.speak(u);upd()}
+function stopT(){pl=false;ci=-1;try{speechSynthesis.cancel()}catch(e){}}
+const tg=()=>{if(pl){pl=false;speechSynthesis.cancel();upd()}else speak(Math.max(ci,0))};
+function gch(n){if(n<1||n>bk.n)return;S.ch[bk.id]=n;save();stopT();csh();view="r";render();scrollTo(0,0)}
+function openB(b,auto){bk=b;S.last=b.id;save();view="r";stopT();render();scrollTo(0,0);if(auto)speak(0)}
+function applyTh(){const d=S.th=="dark"||(S.th=="auto"&&matchMedia("(prefers-color-scheme:dark)").matches);document.documentElement.dataset.t=d?"dark":"light"}
+function render(){document.body.classList.toggle("inr",view!="t");document.body.classList.toggle("rv",view=="r");document.body.dataset.r=view=="r"?S.rt:"";applyTh();
+if(view=="r")pRead();else if(view=="c")pChat();else[pHome,pSearch,pMsgs,pProf][tab]();
+$$(".tab").forEach((e,i)=>e.classList.toggle("on",i==tab));lp();bdg();upd()}
+function bdg(){const n=BE.on?BE.unread():S.msgs.reduce((a,t)=>a+(t.u||0),0),e=$("#bd2");e.textContent=n;e.classList.toggle("on",n>0)}
+function bindB(){$$("[data-b]").forEach(e=>e.onclick=()=>openB(B[+e.dataset.b]))}
+function pHome(){const l=B[S.last||0],c=chN(l),h=new Date().getHours();
+app.innerHTML=`<div class="row"><div class="f1"><div class="mu">${h<5||h>=23?"Khuya rồi, nghỉ ngơi nhé":h<11?"Chào buổi sáng":h<13?"Chào buổi trưa":h<18?"Chào buổi chiều":"Chào buổi tối"}${S.user?", "+S.user.name.split(" ").pop():""}</div><h1 style="margin-bottom:0">Tàng Thư</h1></div><div class="av" id="hav">${I("user")}</div></div>
+<div class="hero" style="margin-top:18px;--a:${l.a};--b:${l.b}">${cv(l,92)}<div class="f1"><div style="opacity:.8;font-size:13px">ĐỌC TIẾP</div><h3 style="font-size:19px">${l.t}</h3><div style="opacity:.85;font-size:14px">Chương ${c} / ${l.n}</div><div class="bar"><i style="width:${Math.round(c/l.n*100)}%"></i></div>
+<div class="row" style="margin-top:10px;gap:10px"><button class="btn w" data-b="${l.id}">Đọc tiếp</button><button class="ic" id="hh">${I("hp")}</button></div></div></div>
+<div class="sec">Thư viện của bạn</div><div class="shelf">${B.slice(0,5).map(b=>`<div data-b="${b.id}">${cv(b,112)}<small class="mu ell">Ch. ${chN(b)}/${b.n}</small></div>`).join("")}</div>
+<div class="sec">Gợi ý cho bạn</div>${B.slice(3).map(b=>`<div class="card it" data-b="${b.id}">${cv(b,52)}<div class="f1"><h3 class="ell">${b.t}</h3><span class="tag">${b.g}</span> <span class="mu" style="font-size:13px">${b.n} chương</span></div>${I("fwd",20)}</div>`).join("")}`;
+bindB();$("#hh").onclick=()=>{bk=l;openB(l,true)};$("#hav").onclick=()=>{tab=3;go()}}
+function res(){const r=B.filter(b=>(gf=="Tất cả"||b.g==gf)&&nz(b.t).includes(nz(q)));$("#res").innerHTML=r.length?r.map(b=>`<div class="card it" data-b="${b.id}">${cv(b,52)}<div class="f1"><h3 class="ell">${b.t}</h3><span class="tag">${b.g}</span> <span class="mu" style="font-size:13px">${b.n} chương</span></div></div>`).join(""):'<p class="mu" style="text-align:center;padding:40px 0">Không tìm thấy truyện nào.</p>';bindB()}
+function pSearch(){app.innerHTML=`<h1>Tìm kiếm</h1><div class="sb card">${I("search",20)}<input id="q" placeholder="Tên truyện..." value="${q}"></div><div class="chips">${["Tất cả","Huyền huyễn","Tiên hiệp"].map(g=>`<button class="${g==gf?"on":""}">${g}</button>`).join("")}</div><div id="res"></div>`;
+$("#q").oninput=e=>{q=e.target.value;res()};$$(".chips button").forEach(b=>b.onclick=()=>{gf=b.textContent;$$(".chips button").forEach(x=>x.classList.toggle("on",x==b));res()});res()}
+function pMsgsL(){app.innerHTML="<h1>Tin nhắn</h1>"+S.msgs.map((t,i)=>`<div class="card it" data-th="${i}"><div class="av">${t.n[0]}</div><div class="f1"><b>${t.n}</b><div class="mu ell">${t.m[t.m.length-1][1]}</div></div>${t.u?`<b class="bd on">${t.u}</b>`:""}</div>`).join("");
+$$("[data-th]").forEach(e=>e.onclick=()=>{th_=+e.dataset.th;S.msgs[th_].u=0;save();view="c";render()})}
+const RP=["Hay quá!","Mình cũng nghĩ vậy.","Để mình đọc thử nhé.","Đoạn đó đỉnh thật."];
+function bub(w,t){const d=document.createElement("div");d.className="mb "+w;d.textContent=t;$("#ms").appendChild(d);scrollTo(0,document.body.scrollHeight)}
+function pChatL(){const t=S.msgs[th_];app.innerHTML=`<div class="rt gl"><button id="b1">${I("back")}</button><b class="f1">${t.n}</b></div><div id="ms" style="padding-bottom:90px">${t.m.map(m=>`<div class="mb ${m[0]}">${m[1]}</div>`).join("")}</div><div class="ib gl in"><input id="mi" placeholder="Nhắn tin..."><button id="mk">${I("send")}</button></div>`;
+$("#b1").onclick=()=>{view="t";render()};const snd=()=>{const v=$("#mi").value.trim();if(!v)return;$("#mi").value="";t.m.push(["m",v]);bub("m",v);const n=th_;setTimeout(()=>{const r=RP[Math.random()*RP.length|0];t.m.push(["t",r]);save();if(view=="c"&&th_==n)bub("t",r)},900);save()};$("#mk").onclick=snd;$("#mi").onkeydown=e=>{if(e.key=="Enter")snd()}}
+function pProf(){const L=voices();app.innerHTML=`<h1>Hồ sơ</h1>${S.user?`<div class="row card" style="padding:16px;margin-bottom:14px"><div class="av" style="width:56px;height:56px">${S.user.name[0].toUpperCase()}</div><div class="f1"><b>${S.user.name}</b><div class="mu ell">${S.user.email}${S.user.g?" · Google":""}${S.user.admin?" · Admin":""}</div></div></div>`:`<div class="card" style="padding:18px;margin-bottom:14px"><b style="font-size:18px">Tạo tài khoản</b><div class="mu" style="margin:4px 0 14px">Đăng nhập để dùng tên của bạn khi bình luận và trong lời chào.</div><div class="row" style="gap:10px"><button class="btn f1" id="li">Đăng nhập</button><button class="btn f1" id="su" style="background:var(--cd);color:var(--fg);box-shadow:var(--sh)">Tạo tài khoản</button></div></div>`}
+<div class="st"><div class="card"><b>${Object.keys(S.ch).length}</b><span class="mu">Đang đọc</span></div><div class="card"><b>${Object.keys(S.bm).filter(k=>S.bm[k]).length}</b><span class="mu">Đánh dấu</span></div><div class="card"><b>${Object.keys(S.dl).filter(k=>S.dl[k]).length}</b><span class="mu">Đã tải</span></div></div>
+<div class="set card"><label>Giao diện</label><div class="seg" id="sg1">${[["auto","Tự động"],["light","Sáng"],["dark","Tối"]].map(a=>`<button data-v="${a[0]}" class="${S.th==a[0]?"on":""}">${a[1]}</button>`).join("")}</div></div>
+<div class="set card"><label>Tốc độ đọc</label><div class="seg" id="sg2">${[.75,1,1.25,1.5,2].map(r=>`<button data-v="${r}" class="${S.rate==r?"on":""}">${r}×</button>`).join("")}</div></div>
+<div class="set card"><label>Giọng đọc</label><select id="sv">${L.map(v=>`<option ${v.name==S.vc?"selected":""}>${v.name}</option>`).join("")||"<option>Không có giọng</option>"}</select></div>
+<div class="set card"><label>Cỡ chữ: <span id="fv">${S.fs}</span></label><input type="range" id="fr" min="15" max="26" value="${S.fs}" style="width:100%"></div>
+${S.user?`<div class="lab">TÀI KHOẢN</div><div class="card rows"><div class="rw" style="cursor:default"><div class="ri" style="background:#3b82f6">${I("mail",24)}</div><div class="f1">Email</div><div class="v">${esc(S.user.email)}</div></div><div class="rw" id="rpw"><div class="ri" style="background:#4cc764">${I("lock",24)}</div><div class="f1">${S.user.pw?"Đổi mật khẩu":"Đặt mật khẩu"}</div><div class="v">${S.user.pw?"Đã đặt":"Chưa đặt"}</div>${I("fwd",18)}</div><div class="rw dg" id="rlo"><div class="ri" style="background:#d0553a">${I("out",24)}</div><div class="f1">Đăng xuất</div></div><div class="rw dg" id="rdel"><div class="ri" style="background:#d0553a">${I("trash",24)}</div><div class="f1"><div>Xoá tài khoản</div><div class="mu" style="font-size:14px;font-weight:400">Xoá vĩnh viễn tài khoản và dữ liệu cá nhân</div></div>${I("fwd",18)}</div></div>`:""}
+<div class="sec" style="margin-top:8px">Trang đã đánh dấu</div>${Object.keys(S.bm).filter(k=>S.bm[k]).map(k=>{const[i,c]=k.split("-");return`<div class="card it" data-k="${k}"><div class="f1"><b class="ell">${B[i].t}</b><div class="mu">Chương ${c}</div></div></div>`}).join("")||'<p class="mu">Chưa có trang nào.</p>'}
+<button class="btn" id="rs" style="margin-top:18px;background:#ff4d4f;width:100%">Xóa dữ liệu</button><p class="mu" style="text-align:center;margin-top:18px;font-size:14px">Tàng Thư ${VER} (${BUILD})</p>`;
+$$("#sg1 button").forEach(b=>b.onclick=()=>{S.th=b.dataset.v;save();render()});$$("#sg2 button").forEach(b=>b.onclick=()=>{S.rate=+b.dataset.v;save();render()});
+$("#sv").onchange=e=>{S.vc=e.target.value;save()};$("#fr").oninput=e=>{S.fs=+e.target.value;$("#fv").textContent=S.fs;save()};
+$$("[data-k]").forEach(e=>e.onclick=()=>{const[i,c]=e.dataset.k.split("-");bk=B[i];S.ch[i]=+c;openB(bk)});
+$("#rs").onclick=()=>{try{localStorage.removeItem("lt")}catch(x){}location.reload()};authBind()}
+function pRead(){const b=bk,c=chN(b),k=key();app.innerHTML=`<div class="rt gl"><button id="b1">${I("back")}</button><div class="f1"><b class="ell">${b.t}</b><small class="mu">Chương ${c} / ${b.n}</small></div><button id="b2">${I("toc")}</button><button id="b3">${I("aa")}</button><button id="b4" style="${S.dl[k]?"color:var(--ac)":""}">${I("dl")}</button></div>
+<div class="rd"><div class="ch mu">CHƯƠNG ${c} · 6 phút đọc</div><h2>Đêm Trăng Trên Núi</h2><div class="orn"><i></i>✧<i></i></div><div class="tx" style="font-size:${S.fs}px">${(()=>{let k=0;return paras.map(p=>"<p>"+p.map(s=>`<s data-k="${k++}">${s} </s>`).join("")+"</p>").join("")})()}</div>
+<div class="nv"><button id="n1" class="${c<=1?"off":""}">‹ Chương trước</button><button id="n2" class="${c>=b.n?"off":""}">Chương sau ›</button></div></div>`;
+$("#b1").onclick=()=>{view="t";render()};$("#b2").onclick=toc;$("#b3").onclick=rset;$("#b4").onclick=()=>{S.dl[k]=!S.dl[k];save();toast(S.dl[k]?"Đã tải, đọc được khi ngoại tuyến":"Đã xóa bản tải");pRead();upd()};
+$("#n1").onclick=()=>gch(c-1);$("#n2").onclick=()=>gch(c+1);$$(".tx s").forEach(e=>e.onclick=()=>speak(+e.dataset.k))}
+function toc(){const c=chN(bk),a=Math.max(1,c-12),z=Math.min(bk.n,a+29);let h=`<h3>Mục lục · ${bk.n} chương</h3><div class="in" style="margin:8px 0"><input id="gn" type="number" min="1" max="${bk.n}" placeholder="Đến chương..."><button id="gg">${I("fwd")}</button></div>`;
+for(let i=a;i<=z;i++)h+=`<div class="li ${i==c?"on":""}" data-c="${i}"><span>Chương ${i}</span><span>${i<c?"✓":""}</span></div>`;
+sh("t",h,()=>{$$("[data-c]").forEach(e=>e.onclick=()=>gch(+e.dataset.c));$("#gg").onclick=()=>{const n=+$("#gn").value;n>=1&&n<=bk.n?gch(n):toast("Chương không hợp lệ")}})}
+function cms(){const k=key(),L=S.cm[k]||[];sh("m",`<h3>Bình luận · ${L.length}</h3>${L.map(m=>`<div class="cm"><small>${m[0]}</small><div>${m[1]}</div></div>`).join("")||'<p class="mu">Chưa có bình luận. Hãy là người đầu tiên!</p>'}<div class="in"><input id="ci" placeholder="Viết bình luận..."><button id="cb">${I("send")}</button></div>`,()=>{const add=()=>{const v=$("#ci").value.trim();if(!v)return;(S.cm[k]=S.cm[k]||[]).push([S.user?S.user.name:"Bạn",v]);save();cms()};$("#cb").onclick=add;$("#ci").onkeydown=e=>{if(e.key=="Enter")add()}})}
+function rset(){sh("s",`<h3>Hiển thị</h3><div class="set" style="padding:12px 0"><label>Cỡ chữ</label><input type="range" id="sf" min="15" max="26" value="${S.fs}" style="width:100%"></div><label style="font-weight:600;display:block;margin-bottom:10px">Nền đọc</label><div class="seg" id="sg3">${[["paper","Giấy"],["sepia","Sepia"],["night","Đêm"]].map(a=>`<button data-v="${a[0]}" class="${S.rt==a[0]?"on":""}">${a[1]}</button>`).join("")}</div>`,()=>{$("#sf").oninput=e=>{S.fs=+e.target.value;$(".tx").style.fontSize=S.fs+"px";save()};$$("#sg3 button").forEach(b=>b.onclick=()=>{S.rt=b.dataset.v;save();document.body.dataset.r=S.rt;$$("#sg3 button").forEach(x=>x.classList.toggle("on",x==b))})})}
+function sh(m,h,f){shm=m;$("#sh").innerHTML='<div id="gr"><i></i></div>'+h;$("#sh").classList.add("o");$("#scr").classList.add("o");f&&f();grab()}
+function csh(){shm="";$("#sh").classList.remove("o");$("#scr").classList.remove("o");$("#sh").style.transform=""}
+$("#scr").onclick=csh;
+function grab(){const g=$("#gr"),s=$("#sh");let y=null;g.onpointerdown=e=>{y=e.clientY;g.setPointerCapture(e.pointerId);s.style.transition="none"};g.onpointermove=e=>{if(y!=null)s.style.transform=`translateY(${Math.max(0,e.clientY-y)}px)`};g.onpointerup=e=>{if(y==null)return;const d=e.clientY-y;y=null;s.style.transition="";s.style.transform="";if(d>90)csh()}}
+const fmt=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+function player(){sh("p",`<div class="row"><div id="pc"></div><div class="f1"><h3 id="pt"></h3><div class="mu" id="ps"></div></div></div><div class="pb" id="pb"><i id="pf"></i></div><div class="tm"><span id="t1"></span><span id="t2"></span></div>
+<div class="ct"><button id="pp" class="mu">${I("back",32)}</button><button class="big" id="px"></button><button id="pn" class="mu">${I("fwd",32)}</button></div>
+<div class="g6"><button id="g1">${I("toc")}<span>Chương</span></button><button id="g2">${I("gauge")}<span id="g2t"></span></button><button id="g3">${I("moon")}<span id="g3t"></span></button><button id="g4">${I("voice")}<span id="g4t"></span></button><button id="g5">${I("note")}<span id="g5t"></span></button><button id="g6">${I("x")}<span>Dừng đọc</span></button></div>`,()=>{
+$("#px").onclick=tg;$("#pp").onclick=()=>speak(Math.max(0,ci-1));$("#pn").onclick=()=>speak(Math.min(TX.length-1,ci+1));
+$("#pb").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();speak(Math.min(TX.length-1,Math.floor((e.clientX-r.left)/r.width*TX.length)))};
+$("#g1").onclick=()=>{csh();view="r";render();toc()};
+$("#g2").onclick=()=>{const R=[1,1.25,1.5,2,.75];S.rate=R[(R.indexOf(S.rate)+1)%R.length];save();if(pl)speak(ci);pu()};
+$("#g3").onclick=()=>{const O=[0,15,30,60];sl=O[(O.indexOf(sl)+1)%4];clearTimeout(slT);if(sl)slT=setTimeout(()=>{stopT();sl=0;upd()},sl*60000);pu()};
+$("#g4").onclick=()=>{const L=voices();if(!L.length)return toast("Máy chưa có giọng đọc");const i=L.findIndex(v=>v.name==S.vc);S.vc=L[(i+1)%L.length].name;save();if(pl)speak(ci);pu()};
+$("#g5").onclick=bgm;$("#g6").onclick=()=>{csh();stopT();upd()}});pu()}
+function pu(){if(shm!="p")return;const e=Math.max(ci,0)*4/S.rate,tot=TX.length*4/S.rate;$("#pc").innerHTML=cv(bk,60);$("#pt").textContent=bk.t;$("#ps").textContent="Chương "+chN(bk);
+$("#pf").style.width=(ci<0?6:Math.max(6,(ci+1)/TX.length*100))+"%";$("#t1").textContent=fmt(e);$("#t2").textContent="-"+fmt(tot-e);$("#px").innerHTML=I(pl?"pause":"play",32);
+$("#g2t").textContent=S.rate+"×";$("#g3t").textContent=sl?sl+" phút":"Hẹn giờ";$("#g4t").textContent=(S.vc||"Giọng").slice(0,10);$("#g5t").textContent=bgOn?"Đang bật":"Nhạc nền"}
+function bgm(){bgOn=!bgOn;if(bgOn){ac=ac||new(window.AudioContext||window.webkitAudioContext)();const sc=[293.66,329.63,369.99,440,493.88,587.33,659.25],r=()=>sc[Math.random()*sc.length|0],pk=f=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+1.7)};bgT=setInterval(()=>{pk(r());if(Math.random()<.4)setTimeout(()=>pk(r()),260)},720)}else clearInterval(bgT);pu()}
+function upd(){$$(".tx s").forEach(e=>e.classList.toggle("cur",+e.dataset.k==ci));const c=$(".tx s.cur");if(c&&view=="r"&&!shm)c.scrollIntoView({block:"center",behavior:"smooth"});
+$("#rh").innerHTML=I(pl?"pause":"hp",29);const k=key(),n=chN(bk);$("#rnum").textContent=Math.min(bk.n,n+1);$("#rp").classList.toggle("off",n<=1);$("#rx").classList.toggle("off",n>=bk.n);$("#rm").innerHTML=I("bm",24,S.bm[k]);
+const m=$("#mini");m.classList.toggle("s",(pl||ci>=0)&&view=="t"&&!shm);$("#mc").style.background=`linear-gradient(160deg,${bk.a},${bk.b})`;$("#mt").textContent=bk.t;$("#mn").textContent="Đang đọc · Chương "+chN(bk);$("#mp").innerHTML=I(pl?"pause":"play",20);pu()}
+$("#rc").innerHTML=I("cm",25);$("#rp").innerHTML=I("back",25);$("#rxi").innerHTML=I("fwd",25);
+$("#rc").onclick=cms;$("#rp").onclick=()=>gch(chN(bk)-1);$("#rx").onclick=()=>gch(chN(bk)+1);$("#rh").onclick=player;$("#rm").onclick=()=>{const k=key();S.bm[k]=!S.bm[k];save();toast(S.bm[k]?"Đã đánh dấu trang":"Đã bỏ đánh dấu");upd()};
+$("#mp").onclick=e=>{e.stopPropagation();tg()};$("#mini").onclick=player;
+const TABS=[["home","Trang chủ"],["search","Tìm kiếm"],["chat","Tin nhắn"],["user","Hồ sơ"]],tbs=()=>$$("#tb .tab");
+$("#tb").insertAdjacentHTML("beforeend",TABS.map((t,i)=>`<div class="tab" data-i="${i}">${I(t[0],21)}<em>${t[1]}</em><b class="bd" id="bd${i}"></b></div>`).join(""));
+function lp(){const t=tbs()[tab],l=$("#ln");if(!t)return;l.style.left=(t.offsetLeft+2)+"px";l.style.width=(t.offsetWidth-4)+"px"}
+function trk(ms){const t0=performance.now();(function f(){if(!drag)lp();if(performance.now()-t0<ms)requestAnimationFrame(f)})()}
+function setC(v){col=v;$("#dock").classList.toggle("c",v);trk(750)}
+function go(){view="t";render();scrollTo(0,0);trk(700)}
+function mv(x){const n=$("#tb"),r=n.getBoundingClientRect(),w=tbs()[tab].offsetWidth-4,l=$("#ln");l.style.width=w+"px";l.style.left=Math.max(2,Math.min(r.width-w-2,x-r.left-w/2))+"px";let b=0,d=1e9;tbs().forEach((t,i)=>{const q=t.getBoundingClientRect(),c=(q.left+q.right)/2,k=x>=q.left&&x<=q.right?0:Math.abs(x-c);if(k<d){d=k;b=i}});hv=b;tbs().forEach((t,i)=>t.classList.toggle("hv",i==b))}
+const tb=$("#tb");tb.onpointerdown=e=>{if(col){setC(false);return}drag=true;tb.classList.add("dr");tb.setPointerCapture(e.pointerId);$("#ln").classList.add("hold");mv(e.clientX)};
+tb.onpointermove=e=>{if(drag)mv(e.clientX)};
+tb.onpointerup=tb.onpointercancel=()=>{if(!drag)return;drag=false;tb.classList.remove("dr");$("#ln").classList.remove("hold");tbs().forEach(t=>t.classList.remove("hv"));if(hv!=tab){tab=hv;go()}else lp()};
+let ly=0;addEventListener("scroll",()=>{if(view!="t")return;const y=scrollY;if(y>ly+8&&y>80&&!col)setC(true);else if((y<ly-8||y<20)&&col)setC(false);ly=y},{passive:true});
+addEventListener("resize",lp);if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{if(view=="t"&&tab==3)pProf()};
+function logout(){if(BE.on)BE.out();S.user=null;save();toast("Đã đăng xuất");render()}
+function authBind(){if(S.user){$("#rlo").onclick=logout;$("#rpw").onclick=pwSheet;$("#rdel").onclick=delSheet}else{$("#li").onclick=()=>auth("in");$("#su").onclick=()=>auth("up")}}
+async function hsh(p,salt){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+p));return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+function login(e){const a=S.acc[e];S.user={name:a.n,email:e,g:!!a.g,pw:!!a.h};save();csh();toast("Xin chào, "+a.n);render()}
+function authLocal(m){const up=m=="up";sh("a",`<h3 style="font-size:22px;margin-bottom:14px">${up?"Tạo tài khoản":"Đăng nhập"}</h3><button class="gbtn" id="gg"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Tiếp tục với Google</button>${BE.on?"":'<div class="mu" style="text-align:center;font-size:12px;margin:6px 0">Google chỉ là bản mô phỏng trong demo</div>'}<div class="or"><i></i>hoặc<i></i></div>${up?'<input class="fi" id="an" placeholder="Tên hiển thị">':""}<input class="fi" id="ae" type="email" placeholder="Email" autocomplete="email"><input class="fi" id="ap" type="password" placeholder="Mật khẩu (từ 6 ký tự)"><div id="aerr" style="color:#ff4d4f;font-size:14px;min-height:22px"></div><button class="btn" id="ak" style="width:100%">${up?"Tạo tài khoản":"Đăng nhập"}</button><p class="mu" style="text-align:center">${up?'Đã có tài khoản? <a id="as">Đăng nhập</a>':'Chưa có tài khoản? <a id="as">Tạo mới</a>'}</p>`,()=>{
+$("#as").onclick=()=>auth(up?"in":"up");$("#gg").onclick=gAuth;
+$("#ak").onclick=async()=>{const e=$("#ae").value.trim().toLowerCase(),p=$("#ap").value,n=up?$("#an").value.trim():"",er=t=>{$("#aerr").textContent=t};
+if(up&&!n)return er("Nhập tên hiển thị");if(!/^\S+@\S+\.\S+$/.test(e))return er("Email không hợp lệ");if(p.length<6)return er("Mật khẩu cần ít nhất 6 ký tự");if(!(window.crypto&&crypto.subtle))return er("Trình duyệt không hỗ trợ mã hóa mật khẩu");
+if(BE.on)return BE.submit(up,e,p,n,er);S.acc=S.acc||{};const a=S.acc[e];
+if(up){if(a)return er("Email này đã có tài khoản");const salt=Math.random().toString(36).slice(2);S.acc[e]={n,salt,h:await hsh(p,salt)}}
+else{if(a&&a.g&&!a.h)return er("Tài khoản này đăng ký bằng Google");if(!a||a.h!=await hsh(p,a.salt))return er("Email hoặc mật khẩu không đúng")}
+login(e)}})}
+function gAuthLocal(){sh("g",`<h3 style="font-size:22px">Chọn tài khoản Google</h3><p class="mu">Bản mô phỏng: nhập một địa chỉ Gmail bất kỳ để thử luồng đăng nhập. Demo chưa kết nối Google thật.</p><input class="fi" id="ge" type="email" placeholder="ten@gmail.com"><div id="aerr" style="color:#ff4d4f;font-size:14px;min-height:22px"></div><button class="btn" id="gk" style="width:100%">Tiếp tục</button>`,()=>{$("#gk").onclick=()=>{const e=$("#ge").value.trim().toLowerCase(),er=t=>{$("#aerr").textContent=t};if(!/^[^\s@]+@gmail\.com$/.test(e))return er("Nhập địa chỉ @gmail.com hợp lệ");S.acc=S.acc||{};if(S.acc[e]&&!S.acc[e].g)return er("Email này đã đăng ký bằng mật khẩu");if(!S.acc[e])S.acc[e]={n:e.split("@")[0].replace(/[._]/g," ").replace(/\b\w/g,c=>c.toUpperCase()),g:1};login(e)}})}
+const FB={apiKey:"",authDomain:"",projectId:"",appId:"",adminEmail:""};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const loadJS=u=>new Promise((r,j)=>{const x=document.createElement("script");x.src=u;x.onload=r;x.onerror=j;document.head.appendChild(x)});
+const BE={on:!!FB.apiKey,au:null,db:null,th:[],cur:null,uT:null,uM:null,ld:false,
+unread(){const u=S.user;if(!u)return 0;return u.admin?this.th.reduce((a,t)=>a+(t.unreadAdmin||0),0):(this.th[0]&&this.th[0].unreadUser)||0},
+stop(){if(this.uT)this.uT();this.uT=null;this.stopM();this.ld=false},
+stopM(){if(this.uM)this.uM();this.uM=null},
+watch(){const u=S.user,er=e=>toast("Lỗi tải tin nhắn: "+e.code);
+if(u.admin)this.uT=this.db.collection("threads").orderBy("lastAt","desc").onSnapshot(q=>{const old=this.th;this.th=q.docs.map(d=>Object.assign({id:d.id},d.data()));this.notify(old);beRefresh()},er);
+else this.uT=this.db.collection("threads").doc(u.uid).onSnapshot(d=>{this.th=d.exists?[Object.assign({id:d.id},d.data())]:[];beRefresh()},er)},
+notify(old){if(!this.ld){this.ld=true;return}this.th.forEach(t=>{const o=old.find(x=>x.id==t.id);if((t.unreadAdmin||0)>(o?o.unreadAdmin||0:0)){toast("Tin mới từ "+t.name);try{if(Notification.permission=="granted")new Notification("Tin nhắn mới từ "+t.name,{body:t.last})}catch(e){}}})},
+watchM(id){this.stopM();const adm=S.user.admin;this.uM=this.db.collection("threads").doc(id).collection("messages").orderBy("at").onSnapshot(q=>{const box=$("#ms");if(!box)return;box.innerHTML="";q.docs.forEach(d=>{const m=d.data();bub((adm?m.from=="admin":m.from=="user")?"m":"t",m.text)});this.markRead(id)},e=>toast("Lỗi: "+e.code))},
+markRead(id){const t=this.th.find(x=>x.id==id),adm=S.user.admin;if(t&&(adm?t.unreadAdmin:t.unreadUser))this.db.collection("threads").doc(id).update(adm?{unreadAdmin:0}:{unreadUser:0}).catch(()=>{})},
+async send(id,text){const u=S.user,t=this.db.collection("threads").doc(id),F=firebase.firestore.FieldValue,ts=F.serverTimestamp(),inc=F.increment(1);
+try{if(u.admin){await t.collection("messages").add({from:"admin",text,at:ts});await t.update({last:text,lastAt:ts,unreadUser:inc})}
+else{await t.set({uid:u.uid,name:u.name,email:u.email,last:text,lastAt:ts,unreadAdmin:inc},{merge:true});await t.collection("messages").add({from:"user",text,at:ts})}}catch(e){toast("Gửi thất bại: "+(e.code||e.message))}},
+msg(c){return({"auth/email-already-in-use":"Email này đã có tài khoản","auth/invalid-credential":"Email hoặc mật khẩu không đúng","auth/wrong-password":"Email hoặc mật khẩu không đúng","auth/user-not-found":"Email hoặc mật khẩu không đúng","auth/weak-password":"Mật khẩu quá yếu","auth/too-many-requests":"Thử lại sau ít phút","auth/invalid-email":"Email không hợp lệ","auth/network-request-failed":"Lỗi mạng"})[c]||"Lỗi: "+c},
+async submit(up,e,p,n,er){if(!this.au)return er("Chưa kết nối máy chủ");try{if(up){const c=await this.au.createUserWithEmailAndPassword(e,p);await c.user.updateProfile({displayName:n});onAuth(c.user);try{await c.user.sendEmailVerification()}catch(x){}toast("Đã tạo tài khoản. Hãy xác minh email.")}else await this.au.signInWithEmailAndPassword(e,p);csh()}catch(x){er(this.msg(x.code))}},
+async google(){if(!this.au)return toast("Chưa kết nối máy chủ");const p=new firebase.auth.GoogleAuthProvider();try{await this.au.signInWithPopup(p);csh()}catch(x){if(x.code=="auth/popup-blocked"||x.code=="auth/operation-not-supported-in-this-environment")this.au.signInWithRedirect(p);else if(x.code!="auth/popup-closed-by-user")toast(this.msg(x.code))}},
+out(){this.stop();if(this.au)this.au.signOut()}};
+function auth(m){BE.on?authLocal(m):authLocal(m)}
+function gAuth(){if(BE.on)BE.google();else gAuthLocal()}
+function beRefresh(){bdg();if(view=="t"&&tab==2)pMsgs()}
+function onAuth(u){BE.stop();if(u){S.user={name:u.displayName||(u.email||"").split("@")[0],email:u.email,uid:u.uid,g:u.providerData.some(p=>p.providerId=="google.com"),pw:u.providerData.some(p=>p.providerId=="password"),admin:!!(u.emailVerified&&u.email&&FB.adminEmail&&u.email.toLowerCase()==FB.adminEmail.toLowerCase())};BE.watch()}else{S.user=null;BE.th=[]}save();render()}
+async function beInit(){try{const b="https://www.gstatic.com/firebasejs/10.12.2/firebase-";for(const n of["app","auth","firestore"])await loadJS(b+n+"-compat.js");firebase.initializeApp(FB);BE.au=firebase.auth();BE.db=firebase.firestore();BE.au.onAuthStateChanged(onAuth)}catch(e){toast("Không kết nối được máy chủ, dùng chế độ thử");BE.on=false;render()}}
+function pMsgs(){BE.on?pMsgsB():pMsgsL()}
+function pChat(){BE.on?pChatB():pChatL()}
+function pMsgsB(){if(!BE.au){app.innerHTML='<h1>Tin nhắn</h1><p class="mu">Đang kết nối...</p>';return}
+const u=S.user;if(!u){app.innerHTML=`<h1>Tin nhắn</h1><div class="card" style="padding:18px"><b style="font-size:18px">Đăng nhập để nhắn tin</b><div class="mu" style="margin:4px 0 14px">Nhắn trực tiếp cho ban biên tập.</div><button class="btn" id="li">Đăng nhập</button></div>`;$("#li").onclick=()=>authLocal("in");return}
+const card=(id,n,l,un)=>`<div class="card it" data-bt="${esc(id)}"><div class="av">${esc((n||"?")[0].toUpperCase())}</div><div class="f1"><b>${esc(n)}</b><div class="mu ell">${esc(l||"")}</div></div>${un?`<b class="bd on">${un}</b>`:""}</div>`;
+if(u.admin){app.innerHTML='<h1>Hộp thư admin</h1><button class="btn" id="nt" style="margin-bottom:14px;padding:8px 14px;font-size:14px">Bật thông báo</button>'+(BE.th.map(t=>card(t.id,t.name,t.last,t.unreadAdmin)).join("")||'<p class="mu">Chưa có tin nhắn nào.</p>');
+$("#nt").onclick=()=>{try{Notification.requestPermission().then(p=>toast(p=="granted"?"Đã bật thông báo":"Chưa được cấp quyền"))}catch(e){toast("Trình duyệt không hỗ trợ thông báo")}}}
+else{const t=BE.th[0]||{};app.innerHTML="<h1>Tin nhắn</h1>"+card(u.uid,"Ban biên tập",t.last||"Nhắn cho chúng tôi",t.unreadUser)}
+$$("[data-bt]").forEach(e=>e.onclick=()=>{BE.cur=e.dataset.bt;view="c";render()})}
+function pChatB(){const u=S.user;if(!u||!BE.au){view="t";return render()}const id=u.admin?BE.cur:u.uid,t=BE.th.find(x=>x.id==id)||{};
+app.innerHTML=`<div class="rt gl"><button id="b1">${I("back")}</button><b class="f1">${u.admin?esc(t.name||"Người dùng"):"Ban biên tập"}</b></div><div id="ms" style="padding-bottom:90px"></div><div class="ib gl in"><input id="mi" placeholder="Nhắn tin..." maxlength="1000"><button id="mk">${I("send")}</button></div>`;
+$("#b1").onclick=()=>{BE.stopM();view="t";render()};BE.watchM(id);
+const snd=async()=>{const v=$("#mi").value.trim();if(!v)return;$("#mi").value="";await BE.send(id,v)};$("#mk").onclick=snd;$("#mi").onkeydown=e=>{if(e.key=="Enter")snd()}}
+const VER="1.0.0",BUILD="202612211000";
+Object.assign(P,{mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',out:'<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>'});
+function pwSheet(){const has=S.user.pw,rs=has&&BE.on;
+sh("w",`<h3 style="font-size:22px;margin-bottom:6px">${has?"Đổi mật khẩu":"Đặt mật khẩu"}</h3><p class="mu" style="margin-top:0">${rs?"Chúng tôi sẽ gửi email đặt lại mật khẩu cho bạn.":"Đặt mật khẩu để đăng nhập được bằng email, bên cạnh Google."}</p>${rs?"":'<input class="fi" id="p1" type="password" placeholder="Mật khẩu mới (từ 6 ký tự)"><input class="fi" id="p2" type="password" placeholder="Nhập lại mật khẩu">'}<div id="aerr" style="color:#ff4d4f;font-size:14px;min-height:22px"></div><button class="btn" id="pk" style="width:100%">${rs?"Gửi email đặt lại":"Lưu mật khẩu"}</button>`,()=>{
+$("#pk").onclick=async()=>{const er=t=>{$("#aerr").textContent=t};
+if(rs){try{await BE.au.sendPasswordResetEmail(S.user.email);csh();toast("Đã gửi email đặt lại mật khẩu")}catch(x){er(BE.msg(x.code))}return}
+const a=$("#p1").value,b=$("#p2").value;if(a.length<6)return er("Mật khẩu cần ít nhất 6 ký tự");if(a!=b)return er("Mật khẩu nhập lại không khớp");
+if(BE.on){try{const u=BE.au.currentUser;await u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,a));S.user.pw=true;save();csh();toast("Đã đặt mật khẩu");render()}catch(x){er(x.code=="auth/requires-recent-login"?"Vì lý do bảo mật, hãy đăng xuất, đăng nhập lại rồi thử lại":BE.msg(x.code))}return}
+if(!(window.crypto&&crypto.subtle))return er("Trình duyệt không hỗ trợ mã hóa");
+const A=S.acc&&S.acc[S.user.email];if(!A)return er("Không tìm thấy tài khoản");const salt=Math.random().toString(36).slice(2);A.salt=salt;A.h=await hsh(a,salt);S.user.pw=true;save();csh();toast("Đã đặt mật khẩu");render()}})}
+function delSheet(){const needPw=BE.on&&!S.user.g;
+sh("d",`<h3 style="font-size:22px;color:#d0553a;margin-bottom:6px">Xoá tài khoản</h3><p class="mu" style="margin-top:0">Tài khoản và dữ liệu cá nhân của bạn (tin nhắn, bình luận) sẽ bị xoá vĩnh viễn và không thể khôi phục.</p>${needPw?'<input class="fi" id="dp" type="password" placeholder="Nhập mật khẩu để xác nhận">':""}<div id="aerr" style="color:#ff4d4f;font-size:14px;min-height:22px"></div><button class="btn" id="dk" style="width:100%;background:#d0553a">Xoá vĩnh viễn</button><button class="btn" id="dn" style="width:100%;margin-top:10px;background:var(--cd);color:var(--fg);box-shadow:var(--sh)">Huỷ</button>`,()=>{
+$("#dn").onclick=csh;$("#dk").onclick=async()=>{const er=t=>{$("#aerr").textContent=t};
+if(BE.on){const u=BE.au.currentUser;try{if(S.user.g)await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());else await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,$("#dp").value))}catch(x){return er(x.code=="auth/popup-closed-by-user"?"Bạn đã huỷ xác nhận":BE.msg(x.code))}
+try{BE.stop();const t=BE.db.collection("threads").doc(u.uid),ms=await t.collection("messages").get();for(const d of ms.docs)await d.ref.delete();await t.delete();await u.delete()}catch(x){BE.watch();return er(BE.msg(x.code||"unknown"))}}
+else delete S.acc[S.user.email];
+Object.keys(S.cm).forEach(k=>{S.cm[k]=S.cm[k].filter(m=>m[0]!=S.user.name)});S.user=null;save();csh();toast("Đã xoá tài khoản");render()}})}
+if(BE.on)beInit();
+render();trk(500);
+</script>
+</body>
+</html>
